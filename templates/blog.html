@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Content Goes Here -->
+
+<h1>Hello , Blogs Page!</h1>
+
+<div class="row">
+    {% for i in objects %}
+    <div class="col-4 mt-4">
+        <section class="card">
+            <img src="{% if i.image %} {{i.image.url}} {% else %} '' {% endif %}" class="card-img-top" alt="..."
+                height="300">
+            <div class="card-body">
+                <h4 class="card-title">{{i.title}}</h4>
+                <p class="card-text">{{i.sub_title}}</p>
+                <a href="{% url 'blog-detail' i.pk %}" class="btn-text theme-primary">View Detail</a>
+            </div>
+        </section>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

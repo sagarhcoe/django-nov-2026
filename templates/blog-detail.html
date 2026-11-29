@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Content Goes Here -->
+
+<h1>{{instance.title}}</h1>
+
+<div class="d-flex position-relative">
+    <img src="{{instance.image.url}}" class="flex-shrink-0 me-3" alt="...">
+    <div>
+        <h5 class="mt-0">{{instance.sub_title}}</h5>
+        <p>{{i.description}}</p>
+    </div>
+</div>
+
+{% endblock %}
