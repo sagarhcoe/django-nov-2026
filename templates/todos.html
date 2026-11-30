@@ -1,7 +1,384 @@
 {% extends 'base.html' %}
 
-{% block content %}
-<!-- Content Goes Here -->
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet">
+<style>
+    :root {
+        --brand: #5b0ee6;
+        --brand-dark: #4a08c4;
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --soft: #eef1fb;
+    }
 
-<h1>Hello , Todos Page!</h1>
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--ink);
+        background: #fff;
+    }
+
+    /* Header */
+    .page-title {
+        font-weight: 700;
+        font-size: 1.75rem;
+        margin: 0;
+    }
+
+    .page-sub {
+        color: var(--muted);
+        font-size: .875rem;
+    }
+
+    .btn-brand {
+        background: var(--brand);
+        color: #fff;
+        font-weight: 500;
+        border-radius: .5rem;
+        padding: .55rem 1.25rem;
+    }
+
+    .btn-brand:hover {
+        background: var(--brand-dark);
+        color: #fff;
+    }
+
+    /* Toolbar */
+    .toolbar {
+        border: 1px solid var(--line);
+        border-radius: .75rem;
+        padding: .6rem .75rem;
+    }
+
+    .seg {
+        background: var(--soft);
+        border-radius: .6rem;
+        padding: .25rem;
+    }
+
+    .seg .nav-link {
+        color: #374151;
+        font-size: .875rem;
+        padding: .35rem .85rem;
+        border-radius: .45rem;
+    }
+
+    .seg .nav-link.active {
+        background: #fff;
+        color: var(--ink);
+        font-weight: 500;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    }
+
+    .search {
+        background: var(--soft);
+        border: 0;
+        border-radius: .5rem;
+        max-width: 320px;
+    }
+
+    .search .form-control {
+        background: transparent;
+        border: 0;
+        font-size: .875rem;
+        box-shadow: none;
+    }
+
+    .search .input-group-text {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+    }
+
+    /* Table */
+    .table-card {
+        border: 1px solid var(--line);
+        border-radius: .75rem;
+        overflow: hidden;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .table thead th {
+        background: var(--soft);
+        color: var(--muted);
+        font-size: .72rem;
+        font-weight: 500;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: .9rem .75rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .table td {
+        padding: .85rem .75rem;
+        vertical-align: middle;
+        border-color: #f0f1f4;
+    }
+
+    .table tbody tr:hover {
+        background: #fafbff;
+    }
+
+    .check {
+        --bs-check-size: 1.1rem;
+        --bs-check-border-color: #9ca3af;
+        --bs-check-checked-bg: var(--brand);
+        --bs-check-checked-border-color: var(--brand);
+    }
+
+    .task-title {
+        font-weight: 500;
+        font-size: .9rem;
+    }
+
+    .task-desc {
+        color: var(--muted);
+        font-size: .82rem;
+        max-width: 520px;
+    }
+
+    .task-id {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .68rem;
+        background: var(--soft);
+        color: #4b5563;
+        border-radius: .3rem;
+        padding: .15rem .4rem;
+        margin-left: .4rem;
+    }
+
+    /* Priority pills */
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        font-size: .75rem;
+        font-weight: 500;
+        padding: .2rem .6rem;
+        border-radius: 999px;
+    }
+
+    .p-urgent {
+        background: #fde2e4;
+        color: #c81e3a;
+    }
+
+    .p-urgent::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c81e3a;
+    }
+
+    .p-high {
+        background: #e6defb;
+        color: #3b1d8f;
+    }
+
+    .p-medium {
+        background: #e3e8f5;
+        color: #374151;
+    }
+
+    .p-low {
+        background: #eceef2;
+        color: #4b5563;
+    }
+
+    /* Due */
+    .due {
+        font-size: .85rem;
+        color: #374151;
+    }
+
+    .due-overdue {
+        color: #dc2626;
+        font-weight: 500;
+    }
+
+    .due-later {
+        color: var(--muted);
+    }
+
+    /* Category */
+    .cat {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .75rem;
+        font-weight: 500;
+        background: #e8ecfa;
+        color: #1f2a5c;
+        padding: .2rem .55rem;
+        border-radius: .3rem;
+    }
+
+    .cat::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--dot);
+    }
+
+    .cat-work {
+        --dot: #5b0ee6;
+    }
+
+    .cat-design {
+        --dot: #dc2626;
+    }
+
+    .cat-eng {
+        --dot: #059669;
+    }
+
+    .act-btn {
+        color: #6b7280;
+        background: none;
+        border: 0;
+        padding: .2rem .35rem;
+    }
+
+    .act-btn:hover {
+        color: var(--brand);
+    }
+
+    .act-btn.del:hover {
+        color: #dc2626;
+    }
+
+    /* Footer / pagination */
+    .table-foot {
+        background: var(--soft);
+        border-top: 1px solid var(--line);
+        padding: .65rem .9rem;
+        font-size: .82rem;
+        color: var(--muted);
+    }
+
+    .pagination .page-link {
+        color: #374151;
+        border-color: var(--line);
+        font-size: .85rem;
+        min-width: 2.1rem;
+        text-align: center;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-start pb-3 mb-4 border-bottom">
+    <div>
+        <h1 class="page-title">Tasks</h1>
+        <div class="page-sub">Manage, prioritize, and track all your team tasks in one workspace.</div>
+    </div>
+    <a class="btn btn-brand" href="{% url 'todos-add' %}"><i class="bi bi-plus-lg me-1"></i> Create Task</a>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+    <ul class="nav seg" id="tabs">
+        <li class="nav-item"><button class="nav-link active" data-filter="all">All (24)</button></li>
+        <li class="nav-item"><button class="nav-link" data-filter="active">Active (18)</button></li>
+        <li class="nav-item"><button class="nav-link" data-filter="completed">Completed (6)</button></li>
+    </ul>
+    <div class="input-group search">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" id="filter" placeholder="Filter tasks...">
+    </div>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th style="width:40px"><input class="check" type="checkbox" id="checkAll"></th>
+                    <th>Task / Description</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Category</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody id="taskBody">
+                {% for i in objects %}
+                <tr>
+                    <td><input class="check row-check" type="checkbox"></td>
+                    <td>
+                        <div class="task-title">{{i.title}}</div>
+                        <div class="task-desc text-truncate">{{i.description}}</div>
+                    </td>
+                    <td><span class="pill p-{{i.priority|lower}}">{{i.priority}}</span></td>
+                    <td><span class="due due-overdue"><i
+                                class="bi bi-exclamation-triangle me-1"></i>{{i.due_date}}</span></td>
+                    <td><span class="cat cat-work">{{i.category.name}}</span></td>
+                    <td class="text-end text-nowrap"><button class="act-btn"><i
+                                class="bi bi-pencil"></i></button><button class="act-btn del"><i
+                                class="bi bi-trash"></i></button></td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-foot d-flex justify-content-between align-items-center">
+        <span>Showing <strong>1</strong> to <strong>6</strong> of <strong>24</strong> tasks</span>
+        <nav>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_script %}
+<script>
+    // Select all
+    document.getElementById('checkAll').addEventListener('change', e => {
+        document.querySelectorAll('.row-check').forEach(c => c.checked = e.target.checked);
+    });
+
+    // Text filter
+    document.getElementById('filter').addEventListener('input', e => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('#taskBody tr').forEach(tr => {
+            tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+
+    // Tab switch (visual only)
+    document.querySelectorAll('#tabs .nav-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#tabs .nav-link').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
 {% endblock %}
