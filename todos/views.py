@@ -5,14 +5,14 @@ from django.shortcuts import render, redirect
 # Create your views here.
 
 def todos_page(request):
-    objects = Todos.objects.all()
+    objects = Todos.objects.all().select_related("category")
     return render(request, "todos.html", {"objects": objects})
 
 
 def todos_create_page(request):
     if request.method == "POST":
         data = request.POST
-        form = TodosForm(data=data)
+        form = TodosForm(data=data) # For creating new instance
 
         if form.is_valid():
             form.save()
@@ -22,3 +22,31 @@ def todos_create_page(request):
         form = TodosForm()
     
     return render(request, "dynamic-form.html", {"form":form, "title":"Add New Task / Todo"})
+
+def todos_edit_page(request, pk):
+    object = Todos.objects.get(pk=pk) # SELECT * from todos where pk=1;
+
+    if request.method == "POST":
+        data = request.POST
+        form = TodosForm(instance=object, data=data) # For updating instance
+
+        if form.is_valid():
+            form.save()
+            return redirect("todos")
+        
+    else:
+        form = TodosForm(instance=object)
+    
+    return render(request, "dynamic-form.html", {"form":form, "title":"Edit Task / Todo"})
+
+
+def todos_delete_page(request, pk):
+    object = Todos.objects.get(pk=pk)
+
+    if request.method == "POST":
+        # Delete action
+        object.delete() # Executes Delete Query # DELETE from todos where pk = 1;
+        return redirect("todos")
+    
+    return render(request, "dynamic-form.html", {"form":None, "title":f"Delete Task - {object.title}"})
+
