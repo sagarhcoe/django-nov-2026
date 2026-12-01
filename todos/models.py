@@ -30,3 +30,6 @@ class Todos(models.Model):
 
     class Meta:
         db_table = "todos"
+
+    def __str__(self):
+        return self.title
