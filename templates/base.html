@@ -47,6 +47,10 @@
             </div>
         </nav>
 
+        {% for i in messages %}
+        <div class="alert theme-{{i.tags}} mb-2">{{i}}</div>
+        {% endfor %}
+
         {% block content %}
         <!-- Content Goes Here -->
         {% endblock %}
